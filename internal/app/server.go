@@ -61,7 +61,7 @@ func Run(cfg *config.Config) error {
 			zap.Strings("cors_origins", cfg.CORS.AllowedOrigins),
 		)
 		if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
-			logger.Fatal("Server error", zap.Error(err))
+			logger.Error("Server stopped unexpectedly", zap.Error(err))
 		}
 	}()
 
@@ -78,8 +78,8 @@ func gracefulShutdown(srv *http.Server) {
 
 	logger.Info("Shutting down server...")
 
-	ctx, cancle := context.WithTimeout(context.Background(), 5*time.Second)
-	defer cancle()
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
 
 	if err := srv.Shutdown(ctx); err != nil {
 		logger.Error("Forced shutdown due to timeout", zap.Error(err))
