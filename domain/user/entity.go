@@ -1,19 +1,20 @@
+// domain/user/entity.go
 package user
 
 import "time"
 
 type User struct {
-	ID           string     `json:"id"`
-	Username     string     `json:"username"`
-	Email        string     `json:"email"`
-	PasswordHash string     `json:"-"`
-	FullName     string     `json:"full_name"`
-	PhoneNumber  *string    `json:"phone_number,omitempty"`
-	IsActive     bool       `json:"is_active"`
-	IsVerified   bool       `json:"is_verified"`
-	CreatedAt    time.Time  `json:"created_at"`
-	UpdatedAt    time.Time  `json:"updated_at"`
-	LastLogin    *time.Time `json:"last_login,omitempty"`
+	ID           string
+	Username     string
+	Email        string
+	PasswordHash string
+	FullName     string
+	PhoneNumber  *string
+	IsActive     bool
+	IsVerified   bool
+	CreatedAt    time.Time
+	UpdatedAt    time.Time
+	LastLogin    *time.Time
 }
 
 // NewUser creates a new user instance

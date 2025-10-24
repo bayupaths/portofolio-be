@@ -3,16 +3,16 @@ package role
 import "time"
 
 type Role struct {
-	ID          string    `json:"id"`
-	Name        string    `json:"name"`
-	Description string    `json:"description"`
-	CreatedAt   time.Time `json:"created_at"`
+	ID          string
+	Name        string
+	Description string
+	CreatedAt   time.Time
 }
 
 type UserRole struct {
-	UserID     string    `json:"user_id"`
-	RoleID     int       `json:"role_id"`
-	AssignedAt time.Time `json:"assigned_at"`
+	UserID     string
+	RoleID     int
+	AssignedAt time.Time
 }
 
 func NewRole(name string, description string) *Role {

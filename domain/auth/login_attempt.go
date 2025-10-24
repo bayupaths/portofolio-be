@@ -3,14 +3,14 @@ package auth
 import "time"
 
 type LoginAttempt struct {
-	ID            int       `json:"id"`
-	UserID        *string   `json:"user_id,omitempty"`
-	Email         string    `json:"email"`
-	IPAddress     string    `json:"ip_address"`
-	UserAgent     string    `json:"user_agent"`
-	IsSuccessful  bool      `json:"is_successful"`
-	FailureReason *string   `json:"failure_reason,omitempty"`
-	AttemptedAt   time.Time `json:"attempted_at"`
+	ID            int
+	UserID        *string
+	Email         string
+	IPAddress     string
+	UserAgent     string
+	IsSuccessful  bool
+	FailureReason *string
+	AttemptedAt   time.Time
 }
 
 // NewLoginAttempt creates a new login attempt record

@@ -4,13 +4,13 @@ import "time"
 
 // PasswordReset represents a password reset token
 type PasswordReset struct {
-	ID        int        `json:"id"`
-	UserID    string     `json:"user_id"`
-	Token     string     `json:"token"`
-	ExpiresAt time.Time  `json:"expires_at"`
-	CreatedAt time.Time  `json:"created_at"`
-	UsedAt    *time.Time `json:"used_at,omitempty"`
-	IsUsed    bool       `json:"is_used"`
+	ID        int
+	UserID    string
+	Token     string
+	ExpiresAt time.Time
+	CreatedAt time.Time
+	UsedAt    *time.Time
+	IsUsed    bool
 }
 
 // NewPasswordReset creates a new password reset token

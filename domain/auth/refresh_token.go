@@ -3,15 +3,15 @@ package auth
 import "time"
 
 type RefreshToken struct {
-	ID        int        `json:"id"`
-	UserID    string     `json:"user_id"`
-	Token     string     `json:"token"`
-	ExpiresAt time.Time  `json:"expires_at"`
-	CreatedAt time.Time  `json:"created_at"`
-	RevokedAt *time.Time `json:"revoked_at,omitempty"`
-	IsRevoked bool       `json:"is_revoked"`
-	IPAddress string     `json:"ip_address"`
-	UserAgent string     `json:"user_agent"`
+	ID        int
+	UserID    string
+	Token     string
+	ExpiresAt time.Time
+	CreatedAt time.Time
+	RevokedAt *time.Time
+	IsRevoked bool
+	IPAddress string
+	UserAgent string
 }
 
 // NewRefreshToken creates a new refresh token

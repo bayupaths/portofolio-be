@@ -3,13 +3,13 @@ package auth
 import "time"
 
 type EmailVerification struct {
-	ID         int        `json:"id"`
-	UserID     string     `json:"user_id"`
-	Token      string     `json:"token"`
-	ExpiresAt  time.Time  `json:"expires_at"`
-	CreatedAt  time.Time  `json:"created_at"`
-	VerifiedAt *time.Time `json:"verified_at,omitempty"`
-	IsVerified bool       `json:"is_verified"`
+	ID         int
+	UserID     string
+	Token      string
+	ExpiresAt  time.Time
+	CreatedAt  time.Time
+	VerifiedAt *time.Time
+	IsVerified bool
 }
 
 // NewEmailVerification creates a new email verification
