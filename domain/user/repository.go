@@ -17,8 +17,8 @@ type Repository interface {
 	Update(user *User) error
 	UpdatePassword(userID, newPasswordHash string) error
 	UpdateLastLogin(userID, lastLogin time.Time) error
-	SetVerified(userID int) error
-	SetActive(userID int, isActive bool) error
+	SetVerified(userID string) error
+	SetActive(userID string, isActive bool) error
 
 	// delete operations
 	Delete(id string) error
