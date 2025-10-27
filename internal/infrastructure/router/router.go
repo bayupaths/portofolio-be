@@ -17,6 +17,7 @@ func SetupRouter(cfg *config.Config) *gin.Engine {
 	v1 := r.Group("/api/v1")
 	{
 		v1.GET("ping", pingHandler)
+		v1.GET("health", healthHandler)
 	}
 
 	return r
@@ -32,6 +33,16 @@ func pingHandler(c *gin.Context) {
 
 	c.JSON(200, gin.H{
 		"message": "pong",
+		"timestamp": gin.H{
+			"unix":    time.Now().Unix(),
+			"rfc3339": time.Now().Format(time.RFC3339),
+		},
+	})
+}
+
+func healthHandler(c *gin.Context) {
+	c.JSON(200, gin.H{
+		"status": "healthy",
 		"timestamp": gin.H{
 			"unix":    time.Now().Unix(),
 			"rfc3339": time.Now().Format(time.RFC3339),
