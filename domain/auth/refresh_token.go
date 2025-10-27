@@ -3,7 +3,7 @@ package auth
 import "time"
 
 type RefreshToken struct {
-	ID        int
+	ID        string
 	UserID    string
 	Token     string
 	ExpiresAt time.Time
